@@ -65,7 +65,7 @@ function NoteCard({ note, isRecycleBin }) {
   };
 
   const isHidden = note.isLocked && !isUnlocked;
-  
+
   return (
     <>
       <div
@@ -88,7 +88,7 @@ function NoteCard({ note, isRecycleBin }) {
         animate-fadeIn
         ${
           !isRecycleBin
-            ? "hover:bg-blue-50 dark:hover:bg-[#2c2c38]"
+            ? "hover:bg-[#E9DDCC] dark:hover:bg-[#2c2c38]"
             : "opacity-80 cursor-not-allowed"
         }
     `}
@@ -102,7 +102,6 @@ function NoteCard({ note, isRecycleBin }) {
         )}
 
         {/* Title...... */}
-
         <div
           className={`flex justify-between items-center gap-2 w-[96%] ${isHidden ? "blur-sm select-none" : ""}`}
         >
@@ -119,7 +118,7 @@ function NoteCard({ note, isRecycleBin }) {
           </div>
 
           {note.isPinned && (
-            <SiPinboard className="text-lg sm:text-xl text-[#7d5dd3] transform scale-x-[-1] opacity-90 group-hover:opacity-100" />
+            <SiPinboard className="text-lg sm:text-xl text-[#594437] transform scale-x-[-1] opacity-90 group-hover:opacity-100" />
           )}
         </div>
 
@@ -133,26 +132,37 @@ function NoteCard({ note, isRecycleBin }) {
         </div>
 
         {/* Footer Actions */}
-
         <div
           className={`flex items-center justify-between absolute bottom-3 left-3 right-3 max-[550px]:bottom-1.5 max-[550px]:left-2 max-[550px]:right-1.5 ${isHidden ? "pointer-events-none blur-sm" : ""}`}
         >
           {isRecycleBin && (
-            <div className="relative group max-[500px]:hidden">
-              {note.isLocked ? (
-                <TiLockClosed
-                onClick={handleLockToggle}
-                className="cursor-pointer text-md text-gray-600 hover:text-[#7d5dd3] hover:scale-120 transition-transform duration-200"
+            <div className="flex items-center gap-4">
+              <div className="relative group">
+                <MdRestore
+                  onClick={handleRestoreClick}
+                  className="cursor-pointer text-lg sm:text-xl text-gray-600 hover:text-blue-600 hover:scale-115 transition-transform duration-200"
                 />
-                ):(
+                <span className="absolute bottom-full left-1/1 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                  Restore
+                </span>
+              </div>
+
+              <div className="relative group max-[500px]:hidden">
+                {note.isLocked ? (
+                  <TiLockClosed
+                    onClick={handleLockToggle}
+                    className="cursor-pointer text-md text-gray-600 hover:text-[#594437] hover:scale-120 transition-transform duration-200"
+                  />
+                ) : (
                   <TiLockOpen
-                  onClick={handleLockToggle}
-                  className="cursorcursor-pointer text-md text-gray-600 hover:text-[#7d5dd3] hover:scale-120 transition-transform duration-200"
+                    onClick={handleLockToggle}
+                    className="cursor-pointer text-md text-gray-600 hover:text-[#594437] hover:scale-120 transition-transform duration-200"
                   />
                 )}
-              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#7d5dd3] rounded-md shadow-[0px_0px_8px_2px_rgba(93,64,177,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                {note.isLocked ? "Unlock" : "Lock"}
-              </span>
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                  {note.isLocked ? "Unlock" : "Lock"}
+                </span>
+              </div>
             </div>
           )}
 
@@ -162,21 +172,21 @@ function NoteCard({ note, isRecycleBin }) {
             </span>
           )}
 
-          <div className="flex items-center gap-6  absolute right-0 bottom-0">
+          <div className="flex items-center gap-6 absolute right-0 bottom-0">
             {!isRecycleBin && (
               <div className="relative group max-[550px]:hidden">
                 {note.isLocked ? (
                   <TiLockClosed
                     onClick={handleLockToggle}
-                    className="cursor-pointer text-md text-gray-600 hover:text-[#7d5dd3] hover:scale-120 transition-transform duration-200"
+                    className="cursor-pointer text-md text-gray-600 hover:text-[#594437] hover:scale-120 transition-transform duration-200"
                   />
                 ) : (
                   <TiLockOpen
                     onClick={handleLockToggle}
-                    className="cursor-pointer text-md text-gray-600 hover:text-[#7d5dd3] hover:scale-120 transition-transform duration-200"
+                    className="cursor-pointer text-md text-gray-600 hover:text-[#594437] hover:scale-120 transition-transform duration-200"
                   />
                 )}
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#7d5dd3] rounded-md shadow-[0px_0px_8px_2px_rgba(93,64,177,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
                   {note.isLocked ? "Unlock" : "Lock"}
                 </span>
               </div>
@@ -188,7 +198,7 @@ function NoteCard({ note, isRecycleBin }) {
                   onClick={() => openForm(note)}
                   className="cursor-pointer text-md text-gray-600 hover:text-green-600 hover:scale-120 transition-transform duration-200"
                 />
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#7d5dd3] rounded-md shadow-[0px_0px_8px_2px_rgba(93,64,177,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
                   Edit
                 </span>
               </div>
@@ -199,7 +209,7 @@ function NoteCard({ note, isRecycleBin }) {
                 onClick={handleDeleteClick}
                 className="cursor-pointer text-lg text-gray-600 hover:text-red-600 hover:scale-115 transition-transform duration-200 ml-auto"
               />
-              <span className="absolute bottom-full left-1/12 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#7d5dd3] rounded-md shadow-[0px_0px_8px_2px_rgba(93,64,177,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+              <span className="absolute bottom-full left-1/12 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
                 Delete
               </span>
             </div>

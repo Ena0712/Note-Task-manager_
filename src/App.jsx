@@ -8,8 +8,8 @@ import profile from "./assets/profilecopy.png";
 import "./App.css";
 
 const TABS = [
-  { id: "notes", label: "Notes", color: "#6D4FE0" },
-  { id: "todos", label: "Tasks", color: "#E11D74" },
+  { id: "notes", label: "Notes", color: "#594437" },
+  { id: "todos", label: "Tasks", color: "#254F3C" },
 ];
 
 function AppShell() {
@@ -57,7 +57,7 @@ function AppShell() {
                   aria-pressed={isActive}
                   className={`relative h-9 px-5 sm:px-7 rounded-full text-sm font-medium cursor-pointer
                     transition-colors duration-300 ease-out
-                   focus-visible:outline-offset-2 focus-visible:outline-violet-900
+                   focus-visible:outline-offset-2 focus-visible:outline-stone-700
                     ${isActive ? "text-white" : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"}`}
                 >
                   {isActive && (
@@ -82,7 +82,7 @@ function AppShell() {
               className="w-8 h-8 rounded-full bg-gray-100 dark:bg-white/10 border border-black/5 dark:border-white/10
                 flex items-center justify-center text-gray-500 dark:text-gray-300 cursor-pointer
                 hover:text-gray-900 dark:hover:text-white transition-colors duration-300
-                 focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+                 focus-visible:outline-offset-2 focus-visible:outline-stone-400"
             >
               {theme === "dark" ? <LuSun className="text-sm" /> : <LuMoon className="text-sm" />}
             </button>

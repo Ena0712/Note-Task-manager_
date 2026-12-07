@@ -104,7 +104,7 @@ function PinModal({ onSuccess, onCancel }) {
                     className="absolute top-2 right-2 text-2xl text-gray-500 dark:text-gray-400 hover:text-red-500 cursor-pointer transition-all"
                 />
 
-                <TiLockClosed className="text-3xl text-[#7d5dd3] dark:text-[#a78bfa]" />
+                <TiLockClosed className="text-3xl text-[#594437] dark:text-[#D4BFA5]" />
                 <h3 className="text-md font-semibold text-gray-900 dark:text-gray-100 text-center">
                     {titles[mode]}
                 </h3>
@@ -122,7 +122,7 @@ function PinModal({ onSuccess, onCancel }) {
                         value={pin}
                         onChange={(e) => setPin(e.target.value)}
                         placeholder="••••"
-                        className="w-full text-center tracking-[0.5em] border border-gray-300 dark:border-gray-600 bg-transparent text-gray-900 dark:text-gray-100 rounded-md px-3 py-2 outline-none focus:border-[#7d5dd3] dark:focus:border-[#a78bfa] transition-all"
+                        className="w-full text-center tracking-[0.5em] border border-gray-300 dark:border-gray-600 bg-transparent text-gray-900 dark:text-gray-100 rounded-md px-3 py-2 outline-none focus:border-[#785F4B] dark:focus:border-[#D4BFA5] transition-all"
                     />
                 )}
 
@@ -130,7 +130,7 @@ function PinModal({ onSuccess, onCancel }) {
 
                 <button
                     type="submit"
-                    className="w-full bg-[#7d5dd3] hover:bg-[#6949c1] dark:bg-[#7d5dd3] dark:hover:bg-[#8f6fe0] text-white font-medium rounded-md px-4 py-2 transition-all cursor-pointer"
+                    className="w-full bg-[#594437] hover:bg-[#785F4B] dark:bg-[#594437] dark:hover:bg-[#785F4B] text-white font-medium rounded-md px-4 py-2 transition-all cursor-pointer"
                 >
                     {mode === "create" && "Continue"}
                     {mode === "confirm" && "Confirm PIN"}
@@ -146,7 +146,7 @@ function PinModal({ onSuccess, onCancel }) {
                             setError("");
                             resetInput();
                         }}
-                        className="text-xs text-gray-400 dark:text-gray-500 hover:text-[#7d5dd3] dark:hover:text-[#a78bfa] cursor-pointer transition-all"
+                        className="text-xs text-gray-400 dark:text-gray-500 hover:text-[#594437] dark:hover:text-[#D4BFA5] cursor-pointer transition-all"
                     >
                         Forgot PIN?
                     </button>

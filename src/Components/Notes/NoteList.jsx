@@ -32,7 +32,7 @@ function NoteList({ activeFolder, searchInput }) {
                     </p>
                     <button
                         onClick={() => openForm(null)}
-                        className="mt-5 flex items-center gap-2 bg-[#7d5dd3] hover:bg-[#6949c1] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
+                        className="mt-5 flex items-center gap-2 bg-[#594437] hover:bg-[#785F4B] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
                     >
                         <LuNotebookPen className="text-base" />
                         Create your first note
@@ -95,13 +95,13 @@ function NoteList({ activeFolder, searchInput }) {
 function NoteIllustration() {
     return (
         <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
-            <rect x="22" y="10" width="60" height="76" rx="6" fill="#EDE9FE" />
-            <rect x="34" y="4" width="60" height="76" rx="6" fill="#7d5dd3" fillOpacity="0.15" />
-            <rect x="34" y="4" width="60" height="76" rx="6" stroke="#7d5dd3" strokeOpacity="0.3" />
-            <line x1="44" y1="22" x2="84" y2="22" stroke="#7d5dd3" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.5" />
-            <line x1="44" y1="34" x2="84" y2="34" stroke="#7d5dd3" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.35" />
-            <line x1="44" y1="46" x2="70" y2="46" stroke="#7d5dd3" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.35" />
-            <circle cx="96" cy="66" r="14" fill="#7d5dd3" />
+            <rect x="22" y="10" width="60" height="76" rx="6" fill="#E9DDCC" />
+            <rect x="34" y="4" width="60" height="76" rx="6" fill="#D4BFA5" fillOpacity="0.15" />
+            <rect x="34" y="4" width="60" height="76" rx="6" stroke="#A68B70" strokeOpacity="0.3" />
+            <line x1="44" y1="22" x2="84" y2="22" stroke="#785F4B" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.5" />
+            <line x1="44" y1="34" x2="84" y2="34" stroke="#A68B70" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.35" />
+            <line x1="44" y1="46" x2="70" y2="46" stroke="#A68B70" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.35" />
+            <circle cx="96" cy="66" r="14" fill="#594437" />
             <path d="M90 66l4 4 8-8" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     );

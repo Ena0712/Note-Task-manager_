@@ -96,7 +96,7 @@ function TodoForm({ selectedTodo, closeForm }) {
                     />
                     <GiCheckMark
                         onClick={handleSave}
-                        className="cursor-pointer hover:scale-110 duration-200 text-2xl text-[#ea105c] dark:text-[#f0508a] transition-all"
+                        className="cursor-pointer hover:scale-110 duration-200 text-2xl text-[#254F3C] dark:text-[#A9BDAA] hover:text-[#386B50] transition-all"
                     />
                 </div>
 
@@ -107,14 +107,14 @@ function TodoForm({ selectedTodo, closeForm }) {
                         placeholder="Title..."
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        className="w-full bg-transparent px-3 py-1.5 rounded-md border-b-2 border-gray-300 dark:border-gray-600 outline-none focus:border-[#ea105c] dark:focus:border-[#f0508a] text-lg font-semibold text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all duration-300"
+                        className="w-full bg-transparent px-3 py-1.5 rounded-md border-b-2 border-gray-300 dark:border-gray-600 outline-none focus:border-[#254F3C] dark:focus:border-[#A9BDAA] text-lg font-semibold text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all duration-300"
                         autoFocus
                         spellCheck="false"
                     />
                     <div className="relative ml-2">
                         <BsThreeDotsVertical
                             onClick={handleDetailsToggle}
-                            className={`cursor-pointer text-xl hover:scale-110 duration-200 hover:text-[#ea105c] dark:hover:text-[#f0508a] ${isDetailsOpen ? "text-[#ea105c] dark:text-[#f0508a]" : "text-gray-600 dark:text-gray-400"} transition-all`}
+                            className={`cursor-pointer text-xl hover:scale-110 duration-200 hover:text-[#254F3C] dark:hover:text-[#A9BDAA] ${isDetailsOpen ? "text-[#254F3C] dark:text-[#A9BDAA]" : "text-gray-600 dark:text-gray-400"} transition-all`}
                         />
                         {isDetailsOpen && (
                             <TodoDetails
@@ -132,7 +132,7 @@ function TodoForm({ selectedTodo, closeForm }) {
                     <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
-                        className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#ea105c]/40 cursor-pointer"
+                        className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#78927A]/40 cursor-pointer"
                     >
                         {TODO_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat} className="dark:bg-[#1e1e26]">
@@ -147,7 +147,7 @@ function TodoForm({ selectedTodo, closeForm }) {
                             type="date"
                             value={dueDate}
                             onChange={(e) => setDueDate(e.target.value)}
-                            className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#ea105c]/40 cursor-pointer"
+                            className="text-xs px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-[#78927A]/40 cursor-pointer"
                         />
                     </div>
                 </div>
@@ -158,7 +158,7 @@ function TodoForm({ selectedTodo, closeForm }) {
                     value={content}
                     spellCheck="false"
                     onChange={(e) => setContent(e.target.value)}
-                    className="flex-1 m-4 mt-2 p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none shadow-inner resize-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#ea105c]/40 dark:focus:ring-[#f0508a]/40 transition-all duration-300"
+                    className="flex-1 m-4 mt-2 p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none shadow-inner resize-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#78927A]/40 dark:focus:ring-[#A9BDAA]/40 transition-all duration-300"
                 ></textarea>
             </div>
         </div>

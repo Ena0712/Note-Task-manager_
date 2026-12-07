@@ -56,7 +56,7 @@ function TodosList({ activeFolder, searchInput, selectedCategory }) {
           </p>
           <button
             onClick={() => openForm(null)}
-            className="mt-5 flex items-center gap-2 bg-[#ea105c] hover:bg-[#d10e52] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
+            className="mt-5 flex items-center gap-2 bg-[#254F3C] hover:bg-[#386B50] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
           >
             <LuListTodo className="text-base" />
             Create your first task
@@ -132,15 +132,15 @@ function TodosList({ activeFolder, searchInput, selectedCategory }) {
 function TodoIllustration() {
   return (
     <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
-      <rect x="22" y="14" width="76" height="20" rx="6" fill="#FDE6ED" />
-      <rect x="22" y="40" width="76" height="20" rx="6" fill="#FDE6ED" />
+      <rect x="22" y="14" width="76" height="20" rx="6" fill="#DCE8DE" />
+      <rect x="22" y="40" width="76" height="20" rx="6" fill="#DCE8DE" />
       <rect
         x="22"
         y="66"
         width="76"
         height="20"
         rx="6"
-        fill="#ea105c"
+        fill="#A9BDAA"
         fillOpacity="0.12"
       />
       <rect
@@ -149,7 +149,7 @@ function TodoIllustration() {
         width="8"
         height="8"
         rx="2"
-        stroke="#ea105c"
+        stroke="#386B50"
         strokeWidth="1.8"
       />
       <rect
@@ -158,12 +158,12 @@ function TodoIllustration() {
         width="8"
         height="8"
         rx="2"
-        stroke="#ea105c"
+        stroke="#386B50"
         strokeWidth="1.8"
       />
       <path
         d="M28.5 76.5l2.2 2.2 5-5"
-        stroke="#ea105c"
+        stroke="#254F3C"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -173,7 +173,7 @@ function TodoIllustration() {
         y1="24"
         x2="82"
         y2="24"
-        stroke="#ea105c"
+        stroke="#78927A"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeOpacity="0.4"
@@ -183,7 +183,7 @@ function TodoIllustration() {
         y1="50"
         x2="76"
         y2="50"
-        stroke="#ea105c"
+        stroke="#78927A"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeOpacity="0.4"
@@ -193,7 +193,7 @@ function TodoIllustration() {
         y1="76"
         x2="70"
         y2="76"
-        stroke="#ea105c"
+        stroke="#254F3C"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeOpacity="0.55"

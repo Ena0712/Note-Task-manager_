@@ -50,15 +50,15 @@ function NoteDetails({ note, softDelete }) {
 
         {/* Pin / Unpin */}
         <p onClick={handlePinToggle}
-          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200"
+          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200"
         >
           {note?.isPinned ? (
             <>
-              <RiUnpinLine className="text-[#6949c1] dark:text-[#a78bfa]" /> Unpin
+              <RiUnpinLine className="text-[#594437] dark:text-[#D4BFA5]" /> Unpin
             </>
           ) : (
             <>
-              <SiPinboard className="text-[#6949c1] dark:text-[#a78bfa] transform scale-x-[-1]" /> Pin
+              <SiPinboard className="text-[#594437] dark:text-[#D4BFA5] transform scale-x-[-1]" /> Pin
             </>
           )}
         </p>
@@ -66,26 +66,26 @@ function NoteDetails({ note, softDelete }) {
         {/* Lock / Unlock */}
 
         <p onClick={handleLockToggle}
-          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 rounded-md h-10 px-2 transition-all duration-200">
-          {note?.isLocked ? <><TiLockOpen className="text-[#6949c1] dark:text-[#a78bfa]" /> Unlock</> : <><TiLockClosed className="text-[#6949c1] dark:text-[#a78bfa]" /> Lock</>}
+          className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#E9DDCC] dark:hover:bg-white/10 rounded-md h-10 px-2 transition-all duration-200">
+          {note?.isLocked ? <><TiLockOpen className="text-[#594437] dark:text-[#D4BFA5]" /> Unlock</> : <><TiLockClosed className="text-[#594437] dark:text-[#D4BFA5]" /> Lock</>}
         </p>
 
         {/* Download Button */}
-        <p className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200"
+        <p className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200"
           onClick={() => handleDownloadPdf(note)}
         >
-          <HiOutlineDownload className="text-[#6949c1] dark:text-[#a78bfa]" /> Download
+          <HiOutlineDownload className="text-[#594437] dark:text-[#D4BFA5]" /> Download
         </p>
 
         {/* Created / Updated */}
-        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200">
+        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200">
           Created at:
           <span className="font-normal text-[11px] text-gray-500 dark:text-gray-400">
             {FormatDate(note?.createdAt)}
           </span>
         </p>
 
-        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#6949c1] dark:hover:text-[#a78bfa] rounded-md h-10 px-2 transition-all duration-200">
+        <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#E9DDCC] dark:hover:bg-white/10 hover:text-[#594437] dark:hover:text-[#D4BFA5] rounded-md h-10 px-2 transition-all duration-200">
           Last updated:
           <span className="font-normal text-[11px] text-gray-500 dark:text-gray-400">
             {FormatDate(note?.lastUpdateAt)}

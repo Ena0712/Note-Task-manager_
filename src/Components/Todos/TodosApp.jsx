@@ -134,18 +134,18 @@ function TodosApp() {
                 />
 
                 {/* Main Content */}
-                <div className="relative w-full lg:w-[80%] h-[95vh] bg-gray-100 dark:bg-[#1a1a22] rounded-tr-md rounded-br-md p-2 pb-9 flex flex-col items-center gap-2 max-[550px]:gap-3.5 overflow-hidden transition-colors duration-300">
+                <div className="relative w-full lg:w-[80%] h-[95vh] bg-[#DCE8DE]/40 dark:bg-[#1a1a22] rounded-tr-md rounded-br-md p-2 pb-9 flex flex-col items-center gap-2 max-[550px]:gap-3.5 overflow-hidden transition-colors duration-300">
 
                     {/* Search Bar */}
                     <SearchBar
                         ref={searchInputRef}
                         placeholder={'Search tasks... (press / to focus)'}
                         searchInput={searchInput} setSearchInput={setSearchInput}
-                        className='text-[#ea105c] hover:text-[#ea105c]'
+                        className='text-[#254F3C] hover:text-[#254F3C]'
                     />
 
                     {/* Folder Header */}
-                    <div className="flex items-center justify-center text-xs font-semibold h-6 text-white rounded px-3 cursor-pointer bg-[#ea105c]">
+                    <div className="flex items-center justify-center text-xs font-semibold h-6 text-white rounded px-3 cursor-pointer bg-[#386B50]">
                         {activeFolderView}
                     </div>
 
@@ -157,8 +157,8 @@ function TodosApp() {
                                 onClick={() => setSelectedCategory(cat)}
                                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                                     selectedCategory === cat
-                                        ? "bg-[#ea105c] text-white shadow-sm"
-                                        : "bg-white dark:bg-[#25252f] text-gray-600 dark:text-gray-300 hover:bg-pink-50 dark:hover:bg-white/10"
+                                        ? "bg-[#254F3C] text-white shadow-sm"
+                                        : "bg-white dark:bg-[#25252f] text-gray-600 dark:text-gray-300 hover:bg-[#DCE8DE] dark:hover:bg-white/10"
                                 }`}
                             >
                                 {cat}
@@ -173,17 +173,16 @@ function TodosApp() {
                         selectedCategory={selectedCategory}
                     />
 
-                    <TodosList activeFolder={activeFolder} searchInput={debouncedSearch} />
 
                     {isFormOpen && <TodosForm selectedTodo={selectedTodo} closeForm={closeForm} />}
 
                     {/* Floating Add Button */}
                     <div
                         onClick={() => openForm(null)}
-                        className="group absolute bottom-20 right-10 max-[550px]:right-6 bg-white rounded-full shadow-xl p-4 max-[550px]:p-4.5 cursor-pointer text-red-500 hover:scale-[1.1] hover:shadow-3xl transition-all duration-300 animate-fadeIn"
+                        className="group absolute bottom-20 right-10 max-[550px]:right-6 bg-white rounded-full shadow-xl p-4 max-[550px]:p-4.5 cursor-pointer text-[#254F3C] hover:scale-[1.1] hover:shadow-3xl transition-all duration-300 animate-fadeIn"
                     >
                         <FaRegPenToSquare className="text-xl" />
-                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#ea105c] rounded-md shadow-[0px_0px_8px_2px_rgba(93,64,177,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
                             New Task <span className="opacity-70">(press N)</span>
                         </span>
                     </div>
@@ -192,7 +191,7 @@ function TodosApp() {
                     {!isSideBarOpen ? (
                         <FaBars
                             onClick={toggleSideBar}
-                            className="lg:hidden absolute top-4 left-3.5 text-xl max-[550px]:text-2xl text-[#ea105c] cursor-pointer animate-fadeIn"
+                            className="lg:hidden absolute top-4 left-3.5 text-xl max-[550px]:text-2xl text-[#254F3C] cursor-pointer animate-fadeIn"
                         />
                     ) : (
                         <RiCloseFill
