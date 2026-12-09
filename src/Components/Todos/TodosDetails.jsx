@@ -50,14 +50,14 @@ function TodoDetails({ todo, softDelete }) {
 
                 {/* Pin / Unpin */}
                 <p onClick={handlePinToggle}
-                    className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#ea105c] dark:hover:text-[#f0508a] rounded-md h-10 px-2 transition-all duration-200">
+                    className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#DCE8DE] dark:hover:bg-white/10 hover:text-[#254F3C] dark:hover:text-[#A9BDAA] rounded-md h-10 px-2 transition-all duration-200">
                     {todo?.isPinned ? (
                         <>
-                            <RiUnpinLine className="text-[#ea105c] dark:text-[#f0508a]" /> Unpin
+                            <RiUnpinLine className="text-[#254F3C] dark:text-[#A9BDAA]" /> Unpin
                         </>
                     ) : (
                         <>
-                            <SiPinboard className="text-[#ea105c] dark:text-[#f0508a] transform scale-x-[-1]" /> Pin
+                            <SiPinboard className="text-[#254F3C] dark:text-[#A9BDAA] transform scale-x-[-1]" /> Pin
                         </>
                     )}
                 </p>
@@ -66,22 +66,22 @@ function TodoDetails({ todo, softDelete }) {
                 {/* Lock / Unlock */}
 
                 <p onClick={handleLockToggle}
-                    className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 rounded-md h-10 px-2 transition-all duration-200">
-                    {todo?.isLocked ? <><TiLockOpen className="text-[#ea105c] dark:text-[#f0508a]" /> Unlock</> : <><TiLockClosed className="text-[#ea105c] dark:text-[#f0508a]" /> Lock</>}
+                    className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#DCE8DE] dark:hover:bg-white/10 rounded-md h-10 px-2 transition-all duration-200">
+                    {todo?.isLocked ? <><TiLockOpen className="text-[#254F3C] dark:text-[#A9BDAA]" /> Unlock</> : <><TiLockClosed className="text-[#254F3C] dark:text-[#A9BDAA]" /> Lock</>}
                 </p>
 
                 {/* Download Buttons */}
-                <p className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#ea105c] dark:hover:text-[#f0508a] rounded-md h-10 px-2 transition-all duration-200"
+                <p className="text-sm text-gray-900 dark:text-gray-100 font-semibold flex items-center gap-2 cursor-pointer hover:bg-[#DCE8DE] dark:hover:bg-white/10 hover:text-[#254F3C] dark:hover:text-[#A9BDAA] rounded-md h-10 px-2 transition-all duration-200"
                     onClick={() => handleDownloadPdf(todo)}>
-                    <HiOutlineDownload className="text-[#ea105c] dark:text-[#f0508a]" /> Download
+                    <HiOutlineDownload className="text-[#254F3C] dark:text-[#A9BDAA]" /> Download
                 </p>
 
                 {/* Created / Updated */}
-                <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#ea105c] dark:hover:text-[#f0508a] rounded-md h-10 px-2 transition-all duration-200">
+                <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#DCE8DE] dark:hover:bg-white/10 hover:text-[#254F3C] dark:hover:text-[#A9BDAA] rounded-md h-10 px-2 transition-all duration-200">
                     Created at: <span className="font-normal text-[11px] text-gray-500 dark:text-gray-400">{FormatDate(todo?.createdAt)}</span>
                 </p>
 
-                <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#f3e9ff] dark:hover:bg-white/10 hover:text-[#ea105c] dark:hover:text-[#f0508a] rounded-md h-10 px-2 transition-all duration-200">
+                <p className="text-sm text-gray-800 dark:text-gray-200 font-semibold flex flex-col hover:bg-[#DCE8DE] dark:hover:bg-white/10 hover:text-[#254F3C] dark:hover:text-[#A9BDAA] rounded-md h-10 px-2 transition-all duration-200">
                     Last updated at: <span className="font-normal text-[11px] text-gray-500 dark:text-gray-400">{FormatDate(todo?.lastUpdateAt)}</span>
                 </p>
 
