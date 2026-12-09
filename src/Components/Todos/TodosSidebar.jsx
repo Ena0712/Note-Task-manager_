@@ -35,7 +35,7 @@ function TodosSideBar({ isOpen, onSelectFolder, todos }) {
     return (
         <div
             className={`absolute lg:static top-0 left-0 h-[95vh] max-[500px]:h-[94vh] w-[65%] sm:w-[50%] md:w-[40%] lg:w-[20%]
-            bg-[#ea105c] text-white rounded-tl-md rounded-bl-md py-4 px-3 overflow-hidden shadow-lg
+            bg-[#254F3C] text-white rounded-tl-md rounded-bl-md py-4 px-3 overflow-hidden shadow-lg
             transform transition-transform duration-500 ease-in-out z-10
              max-lg:rounded-tl-none max-lg:rounded-bl-none max-lg:rounded-tr-md max-lg:rounded-br-md
             ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
@@ -61,7 +61,7 @@ function TodosSideBar({ isOpen, onSelectFolder, todos }) {
                                     key={id}
                                     onClick={displayFolder(label, icon)}
                                     className={`mb-2 p-3 flex items-center justify-between rounded cursor-pointer
-                            transition-colors duration-300 ${isActive ? "bg-[#af0a3e]" : "hover:bg-[#af0a3e]"}`}
+                            transition-colors duration-300 ${isActive ? "bg-[#386B50]" : "hover:bg-[#386B50]"}`}
                                 >
                                     <span className="flex items-center gap-2">{icon} {label}</span>
                                     <span className="text-xs font-semibold">{count}</span>
