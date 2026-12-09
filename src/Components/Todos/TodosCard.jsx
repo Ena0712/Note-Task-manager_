@@ -50,7 +50,7 @@ function TodosCard({ todo, isRecycleBin }) {
     };
 
     const handleCardClick = () => {
-        if (todo.isLocked && !isUnlocked) {
+        if (todo. isLocked&& !isUnlocked) {
             setShowPinPrompt(true);
             return;
         }
