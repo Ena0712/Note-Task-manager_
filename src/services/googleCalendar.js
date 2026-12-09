@@ -79,3 +79,8 @@ export const updateEvent = (todo) =>
 
 export const deleteEvent = (eventId) =>
     calendarFetch(`/${eventId}`, { method: "DELETE" });
+
+// 토큰이 만료(401)됐을 때 호출해서 연결 상태를 초기화
+export const disconnectGoogle = () => {
+    accessToken = null;
+};
