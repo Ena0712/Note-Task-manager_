@@ -10,6 +10,7 @@ import NoteApp from "./Components/Notes/NoteApp";
 import TodosApp from "./Components/Todos/TodosApp";
 import { ThemeProvider, useTheme } from "./Context/ThemeContext";
 import "./App.css";
+import HeaderLogo from "./Components/HeaderLogo";
 
 const TABS = [
   { id: "notes", label: "Notes", color: "#6D4FE0" },
@@ -61,53 +62,7 @@ function AppShell() {
       <header className="sticky top-0 z-30 bg-white/80 dark:bg-[#15151d]/80 backdrop-blur-md border-b border-black/5 dark:border-white/10 transition-colors duration-300">
         <div className="flex items-center justify-between px-4 sm:px-6 h-16 max-w-6xl mx-auto w-full">
           {/* Logo mark */}
-          <div className="flex items-center gap-2.5 select-none shrink-0">
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 30 30"
-              fill="none"
-              className="shrink-0"
-            >
-              <rect
-                x="9"
-                y="4"
-                width="17"
-                height="21"
-                rx="4"
-                fill="#1F2028"
-                fillOpacity="0.08"
-              />
-              <rect
-                x="4"
-                y="6"
-                width="17"
-                height="21"
-                rx="4"
-                fill={activeColor}
-                style={{ transition: "fill 0.5s ease" }}
-              />
-              <path
-                d="M8.5 16.5l2.8 2.8L17 13"
-                stroke="white"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span
-              className="font-semibold text-[18px] tracking-tight text-gray-900 dark:text-gray-100 max-[400px]:hidden"
-              style={{ fontFamily: "'Sora', sans-serif" }}
-            >
-              Own
-              <span
-                style={{ color: activeColor, transition: "color 0.5s ease" }}
-              >
-                Docs
-              </span>
-            </span>
-          </div>
-
+          <HeaderLogo activeTab={activeTab} />
           {/* Segmented tab switcher */}
           <nav
             aria-label="Switch view"
