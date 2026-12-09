@@ -39,15 +39,9 @@ function TodoDetails({ todo, softDelete }) {
 
     const handleDownloadPdf = (todo) => {
         const doc = new jsPDF();
-<<<<<<< HEAD
         const content = `Title: ${todo.text}\n\nCreated At: ${todo.createdAt}\nLast Updated: ${todo.lastUpdateAt}`;
         doc.text(content, 10, 10);
         doc.save(`${todo.text || "제목 없는 할 일"}.pdf`);
-=======
-        const body = `Title: ${todo.title}\n\n${todo.content || ""}\n\nCreated At: ${todo.createdAt}\nLast Updated: ${todo.lastUpdateAt}`;
-        doc.text(body, 10, 10);
-        doc.save(`${todo.title || "Untitled Task"}.pdf`);
->>>>>>> 9b452e12c0bce19ab9ed472ec87da6720696191b
     };
 
     return (

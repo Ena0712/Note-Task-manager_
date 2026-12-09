@@ -154,14 +154,9 @@ function TodoForm({ selectedTodo, closeForm }) {
 
                 {/* Content Area */}
                 <textarea
-<<<<<<< HEAD
                     placeholder="할 일을 입력하세요..."
                     value={text}
                     autoFocus
-=======
-                    placeholder="Take a task..."
-                    value={content}
->>>>>>> 9b452e12c0bce19ab9ed472ec87da6720696191b
                     spellCheck="false"
                     onChange={(e) => setContent(e.target.value)}
                     className="flex-1 m-4 mt-2 p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 outline-none shadow-inner resize-none text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-[#78927A]/40 dark:focus:ring-[#A9BDAA]/40 transition-all duration-300"
