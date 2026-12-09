@@ -8,8 +8,8 @@ import profile from "./assets/profilecopy.png";
 import "./App.css";
 
 const TABS = [
-  { id: "notes", label: "Notes", color: "#594437" },
-  { id: "todos", label: "Tasks", color: "#254F3C" },
+  { id: "notes", label: "노트", color: "#594437" },
+  { id: "todos", label: "할 일", color: "#254F3C" },
 ];
 
 function AppShell() {

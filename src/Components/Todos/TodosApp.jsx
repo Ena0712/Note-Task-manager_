@@ -15,13 +15,13 @@ function TodosApp() {
     const [selectedTodo, setSelectedTodo] = useState(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [isSideBarOpen, setIsSideBarOpen] = useState(false);
-    const [activeFolder, setActiveFolder] = useState('All Tasks');
+    const [activeFolder, setActiveFolder] = useState('전체 할 일');
     const [selectedCategory, setSelectedCategory] = useState("전체");
     const [searchInput, setSearchInput] = useState('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
     const [activeFolderView, setActiveFolderView] = useState(
         <div className="flex items-center gap-2 h-6">
-            <LuNotebook /> All Tasks
+            <LuNotebook /> 전체 할 일
         </div>
     );
 
@@ -134,12 +134,12 @@ function TodosApp() {
                 />
 
                 {/* Main Content */}
-                <div className="relative w-full lg:w-[80%] h-[95vh] bg-[#DCE8DE]/40 dark:bg-[#1a1a22] rounded-tr-md rounded-br-md p-2 pb-9 flex flex-col items-center gap-2 max-[550px]:gap-3.5 overflow-hidden transition-colors duration-300">
+                <div className="relative w-full lg:w-[80%] h-[95vh] bg-[#F7F2EA] dark:bg-[#1a1a22] rounded-tr-md rounded-br-md p-2 pb-9 flex flex-col items-center gap-2 max-[550px]:gap-3.5 overflow-hidden transition-colors duration-300">
 
                     {/* Search Bar */}
                     <SearchBar
                         ref={searchInputRef}
-                        placeholder={'Search tasks... (press / to focus)'}
+                        placeholder={'할 일 검색... (/ 키로 바로 입력)'}
                         searchInput={searchInput} setSearchInput={setSearchInput}
                         className='text-[#254F3C] hover:text-[#254F3C]'
                     />
@@ -183,7 +183,7 @@ function TodosApp() {
                     >
                         <FaRegPenToSquare className="text-xl" />
                         <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                            New Task <span className="opacity-70">(press N)</span>
+                            새 할 일 <span className="opacity-70">(N 키)</span>
                         </span>
                     </div>
 

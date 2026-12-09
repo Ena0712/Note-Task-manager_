@@ -35,7 +35,7 @@ function PinModal({ onSuccess, onCancel }) {
 
         if (mode === "create") {
             if (pin.length < 4) {
-                setError("PIN must be at least 4 digits.");
+                setError("PIN은 최소 4자리 이상이어야 합니다.");
                 return;
             }
             setFirstPin(pin);
@@ -47,7 +47,7 @@ function PinModal({ onSuccess, onCancel }) {
 
         if (mode === "confirm") {
             if (pin !== firstPin) {
-                setError("PINs didn't match. Let's try again.");
+                setError("PIN이 일치하지 않습니다. 다시 시도해 주세요.");
                 setMode("create");
                 setFirstPin("");
                 resetInput();
@@ -63,7 +63,7 @@ function PinModal({ onSuccess, onCancel }) {
                 setError("");
                 onSuccess();
             } else {
-                setError("Wrong PIN, try again.");
+                setError("잘못된 PIN입니다. 다시 입력해 주세요.");
                 resetInput();
             }
             return;
@@ -78,16 +78,17 @@ function PinModal({ onSuccess, onCancel }) {
             setMode("create");
             setFirstPin("");
             resetInput();
-            setError("A new PIN has been set up. Your old lock is cleared.");
+            setError("새 PIN을 설정할 수 있습니다. 기존 잠금은 해제되었습니다.");
         }
     };
 
     const titles = {
-        create: "Create a PIN to lock notes",
-        confirm: "Re-enter your PIN to confirm",
-        unlock: "Enter PIN to unlock",
-        reset: "Reset your PIN?",
+        create: "잠금용 PIN 번호 설정",
+        confirm: "PIN 번호 다시 입력",
+        unlock: "잠금 해제를 위해 PIN 입력",
+        reset: "PIN 번호를 초기화할까요?",
     };
+
 
     return createPortal(
         <div
@@ -111,8 +112,7 @@ function PinModal({ onSuccess, onCancel }) {
 
                 {mode === "reset" ? (
                     <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
-                        This clears your current PIN and unlocks everything
-                        that was locked. You'll set a new PIN right after.
+                        현재 PIN을 삭제하고 잠긴 항목을 모두 해제합니다. 바로 새 PIN을 설정할 수 있습니다.
                     </p>
                 ) : (
                     <input
@@ -132,10 +132,11 @@ function PinModal({ onSuccess, onCancel }) {
                     type="submit"
                     className="w-full bg-[#594437] hover:bg-[#785F4B] dark:bg-[#594437] dark:hover:bg-[#785F4B] text-white font-medium rounded-md px-4 py-2 transition-all cursor-pointer"
                 >
-                    {mode === "create" && "Continue"}
-                    {mode === "confirm" && "Confirm PIN"}
-                    {mode === "unlock" && "Unlock"}
-                    {mode === "reset" && "Reset & set new PIN"}
+                    {mode === "create" && "다음"}
+                    {mode === "confirm" && "PIN 확인"}
+                    {mode === "unlock" && "잠금 해제"}
+                    {mode === "reset" && "초기화 및 새 PIN 설정"}
+
                 </button>
 
                 {mode === "unlock" && (
@@ -148,7 +149,7 @@ function PinModal({ onSuccess, onCancel }) {
                         }}
                         className="text-xs text-gray-400 dark:text-gray-500 hover:text-[#594437] dark:hover:text-[#D4BFA5] cursor-pointer transition-all"
                     >
-                        Forgot PIN?
+                        PIN을 잊으셨나요?
                     </button>
                 )}
             </form>

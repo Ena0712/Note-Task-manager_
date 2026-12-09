@@ -20,7 +20,7 @@ function NoteApp() {
     const [debouncedSearch, setDebouncedSearch] = useState('');
     const [activeFolderView, setActiveFolderView] = useState(
         <div className="flex items-center gap-2 h-6">
-            <LuNotebook /> All Notes
+            <LuNotebook /> 전체 노트
         </div>
     );
 
@@ -128,7 +128,7 @@ function NoteApp() {
                     {/* Search Bar */}
                     <SearchBar
                         ref={searchInputRef}
-                        placeholder={'Search notes... (press / to focus)'}
+                        placeholder={'노트 검색... (/ 키로 바로 입력)'}
                         searchInput={searchInput} setSearchInput={setSearchInput}
                         className='text-[#594437] hover:text-[#594437]'
                     />
@@ -149,7 +149,7 @@ function NoteApp() {
                     >
                         <FaRegPenToSquare className="text-xl" />
                         <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#594437] rounded-md shadow-[0px_0px_8px_2px_rgba(89,68,55,0.6)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                            New Note <span className="opacity-70">(press N)</span>
+                            New Note <span className="opacity-70">(N키를 누르세요.)</span>
                         </span>
                     </div>
 

@@ -7,6 +7,7 @@ import ConfirmModal from "../Common/Confirm";
 import PinModal from "../Common/PinModal";
 import { FormatDateShort, FormatDate } from "../../hooks/FormateDate";
 import { BsCalendar2Check } from "react-icons/bs";
+import { RiUnpinLine } from "react-icons/ri";
 
 function TodosCard({ todo, isRecycleBin }) {
   const {
@@ -16,6 +17,7 @@ function TodosCard({ todo, isRecycleBin }) {
     restoreTodo,
     toggleComplete,
     toggleLock,
+    togglePin,
   } = UseTodo();
 
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -54,6 +56,11 @@ function TodosCard({ todo, isRecycleBin }) {
     e.stopPropagation();
     toggleLock(todo.id);
     setIsUnlocked(false);
+  };
+
+  const handlePinToggle = (e) => {
+    e.stopPropagation();
+    togglePin(todo.id);
   };
 
   const handleCardClick = () => {
@@ -99,7 +106,7 @@ function TodosCard({ todo, isRecycleBin }) {
         {isHidden && (
           <div className="absolute inset-0 z-10 flex items-center justify-center gap-1.5 bg-white/70 backdrop-blur-sm">
             <TiLockClosed className="text-lg text-gray-500" />
-            <span className="text-xs font-semibold text-gray-500">Locked</span>
+            <span className="text-xs font-semibold text-gray-500">잠김</span>
           </div>
         )}
 
@@ -137,8 +144,19 @@ function TodosCard({ todo, isRecycleBin }) {
             )}
           </div>
 
-          {todo.isPinned && (
-            <SiPinboard className="absolute top-2 right-3 max-[550px]:right-2.5 text-md text-[#D1AD68] transform scale-x-[-1] group-hover:opacity-100" />
+          {!isRecycleBin && (
+            <button
+              type="button"
+              onClick={handlePinToggle}
+              title={todo.isPinned ? "고정 해제" : "상단 고정"}
+              className="absolute top-2 right-3 max-[550px]:right-2.5 cursor-pointer hover:scale-115 transition-transform duration-200"
+            >
+              {todo.isPinned ? (
+                <SiPinboard className="text-md text-[#D1AD68] transform scale-x-[-1]" />
+              ) : (
+                <RiUnpinLine className="text-md text-gray-400 hover:text-[#254F3C] dark:hover:text-[#A9BDAA]" />
+              )}
+            </button>
           )}
         </div>
 
@@ -153,7 +171,7 @@ function TodosCard({ todo, isRecycleBin }) {
                 className="cursor-pointer text-lg sm:text-xl text-gray-600 hover:text-blue-600 hover:scale-115 transition-transform duration-200"
               />
               <span className="absolute bottom-full left-1/1 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                Restore
+                복원
               </span>
             </div>
           )}
@@ -189,22 +207,24 @@ function TodosCard({ todo, isRecycleBin }) {
                   />
                 )}
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                  {todo.isLocked ? "Unlock" : "Lock"}
+                  {isHidden ? "잠금 해제" : "잠금"}
                 </span>
               </div>
             )}
 
             {!isRecycleBin && (
               <div className="relative group">
-                <div>
-                  <MdEdit
-                    onClick={() => openForm(todo)}
-                    className="max-[550px]:hidden cursor-pointer text-md text-gray-600 hover:text-green-600 hover:scale-120 transition-transform duration-200"
-                  />
-                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                    Edit
-                  </span>
-                </div>
+                {!todo.isCompleted && (
+                  <div>
+                    <MdEdit
+                      onClick={() => openForm(todo)}
+                      className="max-[550px]:hidden cursor-pointer text-md text-gray-600 hover:text-green-600 hover:scale-120 transition-transform duration-200"
+                    />
+                    <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
+                      수정
+                    </span>
+                  </div>
+                )}
               </div>
             )}
 
@@ -214,7 +234,7 @@ function TodosCard({ todo, isRecycleBin }) {
                 className="cursor-pointer text-lg text-gray-600 hover:text-red-600 hover:scale-115 transition-transform duration-200 ml-auto"
               />
               <span className="absolute bottom-full left-1/12 -translate-x-1/2 mb-1.5 px-1 py-1 text-xs font-semibold text-white bg-[#254F3C] rounded-md shadow-[0px_0px_8px_2px_rgba(37,79,60,0.5)] opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out pointer-events-none whitespace-nowrap">
-                Delete
+                삭제
               </span>
             </div>
           </div>
@@ -224,17 +244,17 @@ function TodosCard({ todo, isRecycleBin }) {
       {/* Delete Confirmation */}
       <ConfirmModal
         isOpen={showDeleteConfirm}
-        confirmText={"Delete"}
+        confirmText={"삭제"}
         classes={"bg-red-500 hover:bg-red-600"}
         title={
           isRecycleBin
-            ? "Permanently Delete Task?"
-            : "Move Task to Recycle Bin?"
+            ? "할 일을 영구 삭제할까요?"
+            : "할 일을 휴지통으로 이동할까요?"
         }
         message={
           isRecycleBin
-            ? "This action cannot be undone. Are you sure you want to delete this task permanently?"
-            : "Are you sure you want to move this task to the recycle bin?"
+            ? "이 작업은 되돌릴 수 없습니다. 할 일을 영구적으로 삭제하시겠습니까?"
+            : "이 할 일을 휴지통으로 이동하시겠습니까?"
         }
         onCancel={() => setShowDeleteConfirm(false)}
         onConfirm={handleConfirmDelete}
@@ -243,13 +263,11 @@ function TodosCard({ todo, isRecycleBin }) {
       {/* Restore Confirmation */}
       {isRecycleBin && (
         <ConfirmModal
-          confirmText={"Restore"}
+          confirmText={"복원"}
           classes={"bg-blue-500 hover:bg-blue-600"}
           isOpen={showRestoreConfirm}
-          title={"Restore Task?"}
-          message={
-            "Are you sure you want to restore this task from the recycle bin?"
-          }
+          title={"할 일을 복원할까요?"}
+          message={"휴지통에서 이 할 일을 복원하시겠습니까?"}
           onCancel={() => setShowRestoreConfirm(false)}
           onConfirm={handleConfirmRestore}
         />

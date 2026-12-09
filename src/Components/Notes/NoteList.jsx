@@ -9,12 +9,14 @@ function NoteList({ activeFolder, searchInput }) {
         const matchSearch = note.title?.toLocaleLowerCase().includes(searchInput.toLocaleLowerCase()) ||
             note.content?.toLocaleLowerCase().includes(searchInput.toLocaleLowerCase());
 
-        if (activeFolder === "All Notes") return !note.isDeleted && matchSearch;
-        if (activeFolder === "Pinned Notes") return note.isPinned && !note.isDeleted && matchSearch;
-        if (activeFolder === "Locked Notes") return note.isLocked && !note.isDeleted && matchSearch;
-        if (activeFolder === "Recycle Bin") return note.isDeleted && matchSearch;
+        if (activeFolder === "전체 노트") return !note.isDeleted && matchSearch;
+        if (activeFolder === "고정된 노트") return note.isPinned && !note.isDeleted && matchSearch;
+        if (activeFolder === "잠긴 노트") return note.isLocked && !note.isDeleted && matchSearch;
+        if (activeFolder === "휴지통") return note.isDeleted && matchSearch;
+
         return !note.isDeleted && matchSearch;
-    });
+    })
+    .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned)));
 
     if (filteredNotes.length === 0) {
         const hasAnyNotesAtAll = notes.length > 0;
@@ -22,22 +24,22 @@ function NoteList({ activeFolder, searchInput }) {
 
         // Case 1: Genuinely brand-new user — nothing created yet anywhere.
         // This is the one moment worth a real onboarding push.
-        if (!hasAnyNotesAtAll && activeFolder === "All Notes" && !isSearching) {
+        if (!hasAnyNotesAtAll && activeFolder === "전체 노트" && !isSearching) {
             return (
                 <div className="w-full flex flex-col items-center justify-center h-[60vh] text-gray-600 animate-fadeIn px-4">
                     <NoteIllustration />
-                    <p className="font-semibold text-lg text-gray-800 mt-4">Your notes live here.</p>
+                    <p className="font-semibold text-lg text-gray-800 mt-4">여기에 노트가 저장됩니다.</p>
                     <p className="text-sm text-gray-400 mt-1 text-center max-w-[260px]">
-                        Jot down ideas, lists, or anything worth remembering — nothing here yet, so let's fix that.
+                        아이디어, 목록, 기억해 둘 내용을 자유롭게 적어보세요. 아직 작성된 노트가 없어요.
                     </p>
                     <button
                         onClick={() => openForm(null)}
                         className="mt-5 flex items-center gap-2 bg-[#594437] hover:bg-[#785F4B] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
                     >
                         <LuNotebookPen className="text-base" />
-                        Create your first note
+                        첫 노트 작성하기
                     </button>
-                    <p className="text-xs text-gray-400 mt-3">or just press <kbd className="px-1.5 py-0.5 bg-gray-200 rounded text-gray-600 font-mono">N</kbd></p>
+                    <p className="text-xs text-gray-400 mt-3">또는 <kbd className="px-1.5 py-0.5 bg-gray-200 rounded text-gray-600 font-mono">N</kbd></p>
                 </div>
             );
         }
@@ -47,9 +49,9 @@ function NoteList({ activeFolder, searchInput }) {
             return (
                 <div className="w-full flex flex-col items-center justify-center h-[60vh] text-gray-600 animate-fadeIn px-4">
                     <LuInbox className="text-6xl mb-3 text-gray-400" />
-                    <p className="font-semibold text-lg text-gray-800">No matches for "{searchInput}"</p>
+                    <p className="font-semibold text-lg text-gray-800">"{searchInput}"에 대한 검색 결과가 없습니다.</p>
                     <p className="text-sm text-gray-400 mt-1 text-center max-w-[260px]">
-                        Try a different search term, or check another folder.
+                        다른 검색어로 찾거나 다른 폴더를 확인해 보세요.
                     </p>
                 </div>
             );
@@ -57,17 +59,17 @@ function NoteList({ activeFolder, searchInput }) {
 
         // Case 3: A specific folder/filter (Pinned, Locked, Recycle Bin) is just empty.
         const folderMessages = {
-            "Pinned Notes": "Pin a note to see it here — look for the pin icon on any note.",
-            "Locked Notes": "Lock a note to see it here — look for the lock icon on any note.",
-            "Recycle Bin": "Deleted notes show up here before they're gone for good.",
+            "고정된 노트": "중요한 노트의 핀 아이콘을 눌러 여기에 고정해 보세요.",
+            "잠긴 노트": "노트의 자물쇠 아이콘을 눌러 잠그면 여기에 표시됩니다.",
+            "휴지통": "삭제된 노트는 영구 삭제되기 전까지 이곳에 보관됩니다.",
         };
 
         return (
             <div className="w-full flex flex-col items-center justify-center h-[60vh] text-gray-600 animate-fadeIn px-4">
                 <LuInbox className="text-6xl mb-3 text-gray-400" />
-                <p className="font-semibold text-lg text-gray-800">Nothing in {activeFolder} yet</p>
+                <p className="font-semibold text-lg text-gray-800">{activeFolder}에 항목이 없습니다</p>
                 <p className="text-sm text-gray-400 mt-1 text-center max-w-[260px]">
-                    {folderMessages[activeFolder] || "Try creating or restoring some notes."}
+                    {folderMessages[activeFolder] || "새 노트를 작성하거나 휴지통에서 복원해 보세요."}
                 </p>
             </div>
         );
@@ -82,7 +84,7 @@ function NoteList({ activeFolder, searchInput }) {
                 <NoteCard
                     key={note.id}
                     note={note}
-                    isRecycleBin={activeFolder === "Recycle Bin"}
+                    isRecycleBin={activeFolder === "휴지통"}
                 />
             ))}
 

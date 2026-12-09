@@ -15,11 +15,12 @@ function NoteSideBar({ isOpen, onSelectFolder, notes }) {
     const recycleBinCount = notes.filter(note => note.isDeleted).length;
 
     const keys = [
-        { id: 1, label: 'All Notes', icon: <LuNotebook />, count: allNotesCount },
-        { id: 2, label: 'Pinned Notes', icon: <SiPinboard className="transform scale-x-[-1]" />, count: pinnedNotesCount },
-        { id: 3, label: 'Locked Notes', icon: <TiLockClosed className="text-xl" />, count: lockedNotesCount },
-        { id: 4, label: 'Recycle Bin', icon: <HiOutlineTrash />, count: recycleBinCount },
+        { id: 1, label: '전체 노트', icon: <LuNotebook />, count: allNotesCount },
+        { id: 2, label: '고정된 노트', icon: <SiPinboard className="transform scale-x-[-1]" />, count: pinnedNotesCount },
+        { id: 3, label: '잠긴 노트', icon: <TiLockClosed className="text-xl" />, count: lockedNotesCount },
+        { id: 4, label: '휴지통', icon: <HiOutlineTrash />, count: recycleBinCount },
     ];
+
 
     const displayFolder = (label, icon) => (e) => {
         e.stopPropagation();
