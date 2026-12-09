@@ -14,11 +14,12 @@ function NoteSideBar({ isOpen, onSelectFolder, notes }) {
     const recycleBinCount = notes.filter(note => note.isDeleted).length;
 
     const keys = [
-        { id: 1, label: 'All Notes', icon: <LuNotebook />, count: allNotesCount },
-        { id: 2, label: 'Pinned Notes', icon: <SiPinboard className="transform scale-x-[-1]" />, count: pinnedNotesCount },
-        { id: 3, label: 'Locked Notes', icon: <TiLockClosed className="text-xl" />, count: lockedNotesCount },
-        { id: 4, label: 'Recycle Bin', icon: <HiOutlineTrash />, count: recycleBinCount },
+        { id: 1, label: '전체 노트', icon: <LuNotebook />, count: allNotesCount },
+        { id: 2, label: '고정된 노트', icon: <SiPinboard className="transform scale-x-[-1]" />, count: pinnedNotesCount },
+        { id: 3, label: '잠긴 노트', icon: <TiLockClosed className="text-xl" />, count: lockedNotesCount },
+        { id: 4, label: '휴지통', icon: <HiOutlineTrash />, count: recycleBinCount },
     ];
+
 
     const displayFolder = (label, icon) => (e) => {
         e.stopPropagation();
@@ -29,7 +30,7 @@ function NoteSideBar({ isOpen, onSelectFolder, notes }) {
     return (
         <div
             className={`absolute lg:static top-0 left-0 h-[95vh] max-[500px]:h-[94vh] w-[65%] sm:w-[50%] md:w-[40%] lg:w-[20%]
-            bg-[#7d5dd3] text-white rounded-tl-md rounded-bl-md py-4 px-3 overflow-hidden shadow-lg
+            bg-[#594437] text-white rounded-tl-md rounded-bl-md py-4 px-3 overflow-hidden shadow-lg
             transform transition-transform duration-500 ease-in-out z-10
              max-lg:rounded-tl-none max-lg:rounded-bl-none max-lg:rounded-tr-md max-lg:rounded-br-md
             ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
@@ -54,7 +55,7 @@ function NoteSideBar({ isOpen, onSelectFolder, notes }) {
                                     key={label}
                                     onClick={displayFolder(label, icon)}
                                     className={`mb-2 p-3 flex items-center justify-between rounded cursor-pointer
-                            transition-colors duration-300 ${isActive ? "bg-[#5e40b1]" : "hover:bg-[#5e40b1]"}`}
+                            transition-colors duration-300 ${isActive ? "bg-[#785F4B]" : "hover:bg-[#785F4B]"}`}
                                 >
                                     <span className="flex items-center gap-2">{icon} {label}</span>
                                     <span className="text-xs font-semibold">{count}</span>

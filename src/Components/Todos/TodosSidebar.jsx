@@ -8,7 +8,7 @@ import { FaGithubSquare, FaInstagramSquare } from "react-icons/fa";
 import { MdCheckBoxOutlineBlank } from "react-icons/md";
 
 function TodosSideBar({ isOpen, onSelectFolder, todos }) {
-    const [activeFolder, setActiveFolder] = useState("All Tasks");
+    const [activeFolder, setActiveFolder] = useState("전체 할 일");
 
     const allTodosCount = todos.filter(todo => !todo.isDeleted).length;
     const pinnedTodosCount = todos.filter(todo => todo.isPinned && !todo.isDeleted).length;
@@ -18,13 +18,14 @@ function TodosSideBar({ isOpen, onSelectFolder, todos }) {
     const recycleBinCount = todos.filter(todo => todo.isDeleted).length;
 
     const keys = [
-        { id: 1, label: 'All Tasks', icon: <LuListTodo />, count: allTodosCount },
-        { id: 2, label: 'Pinned Tasks', icon: <SiPinboard className="transform scale-x-[-1]" />, count: pinnedTodosCount },
-        { id: 3, label: 'Pending Tasks', icon: <MdCheckBoxOutlineBlank />, count: pendingTodosCount },
-        { id: 4, label: 'Completed Tasks', icon: <FaCircleCheck />, count: completedTodosCount },
-        { id: 5, label: 'Locked Tasks', icon: <TiLockClosed className="text-xl" />, count: lockedTodosCount },
-        { id: 6, label: 'Recycle Bin', icon: <HiOutlineTrash />, count: recycleBinCount },
+        { id: 1, label: '전체 할 일', icon: <LuListTodo />, count: allTodosCount },
+        { id: 2, label: '고정된 할 일', icon: <SiPinboard className="transform scale-x-[-1]" />, count: pinnedTodosCount },
+        { id: 3, label: '진행 중', icon: <MdCheckBoxOutlineBlank />, count: pendingTodosCount },
+        { id: 4, label: '완료됨', icon: <FaCircleCheck />, count: completedTodosCount },
+        { id: 5, label: '잠긴 할 일', icon: <TiLockClosed className="text-xl" />, count: lockedTodosCount },
+        { id: 6, label: '휴지통', icon: <HiOutlineTrash />, count: recycleBinCount },
     ];
+
 
     const displayFolder = (label, icon) => (e) => {
         e.stopPropagation();
