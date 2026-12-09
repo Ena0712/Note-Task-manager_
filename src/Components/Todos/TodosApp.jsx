@@ -8,14 +8,8 @@ import { LuNotebook } from "react-icons/lu";
 import TodosSideBar from './TodosSidebar'
 import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
 import { TodoContext, TODO_CATEGORIES } from "../../Context/TodosContext" // ✅ TODO_CATEGORIES 추가
-import {
-    connectGoogle,
-    disconnectGoogle,
-    isConnected,
-    createEvent,
-    updateEvent,
-    deleteEvent,
-} from "../../services/googleCalendar"; // ✅ 구글 캘린더 연동
+import { isConnected, createEvent, updateEvent, deleteEvent } from "../../services/googleCalendar"; // ✅ 구글 캘린더 연동
+import { useGoogleCalendar } from "../../Context/GoogleCalendarContext"; // ✅ 연결 상태는 헤더 프로필 버튼과 공유
 
 function TodosApp() {
 
@@ -27,7 +21,9 @@ function TodosApp() {
     const [selectedCategory, setSelectedCategory] = useState("전체");
     const [searchInput, setSearchInput] = useState('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
-    const [googleConnected, setGoogleConnected] = useState(isConnected());
+    const [loaded, setLoaded] = useState(false);
+    const { googleConnected, markDisconnected } = useGoogleCalendar();
+    const syncedOnce = useRef(false);
     const [activeFolderView, setActiveFolderView] = useState(
         <div className="flex items-center gap-2 h-6">
             <LuNotebook /> All Tasks
@@ -54,6 +50,7 @@ function TodosApp() {
                 content: todo.content ?? '',
             })));
         }
+        setLoaded(true);
     }, []);
 
     // Save notes to local storage
@@ -80,10 +77,9 @@ function TodosApp() {
     const handleSyncError = (e) => {
         console.error("Calendar sync failed", e);
         if (e.status === 401) {
-            // 토큰 만료 -> 다시 연결 필요
-            disconnectGoogle();
-            setGoogleConnected(false);
-            alert("Google Calendar 연결이 만료되었어요. 버튼을 눌러 다시 연결해 주세요.");
+            // 토큰 만료 -> 다시 연결 필요 (헤더 프로필 버튼이 다시 활성화됨)
+            markDisconnected();
+            alert("Google Calendar 연결이 만료되었어요. 오른쪽 위 프로필 버튼을 눌러 다시 연결해 주세요.");
         }
     };
 
@@ -120,22 +116,23 @@ function TodosApp() {
         }
     };
 
-    // 구글 연결 버튼
-    const handleConnectGoogle = async () => {
-        try {
-            await connectGoogle();
-            setGoogleConnected(true);
+    // 구글 연결 직후(또는 연결된 상태로 Tasks 화면에 들어왔을 때) 한 번만:
+    // 연결 전에 만든 '마감일 있는 할 일'을 캘린더로 보내기
+    useEffect(() => {
+        if (!googleConnected) {
+            syncedOnce.current = false; // 연결이 풀리면 다음 연결 때 다시 실행
+            return;
+        }
+        if (!loaded || syncedOnce.current) return;
+        syncedOnce.current = true;
 
-            // 연결 전에 만든 '마감일 있는 할 일'을 캘린더로 한 번에 보내기
+        (async () => {
             const unsynced = todos.filter(t => !t.isDeleted && t.dueDate && !t.calendarEventId);
             for (const t of unsynced) {
                 await syncTodo(t);
             }
-        } catch (e) {
-            console.error(e);
-            alert("Google Calendar 연결에 실패했어요. 콘솔을 확인해 주세요.");
-        }
-    };
+        })();
+    }, [googleConnected, loaded]);
 
     // ───────── CRUD logic ─────────
     const addTodo = (newTodo) => {
@@ -254,19 +251,9 @@ function TodosApp() {
                         className='text-[#254F3C] hover:text-[#254F3C]'
                     />
 
-                    {/* Folder Header + Google Calendar 연결 버튼 */}
-                    <div className="flex items-center justify-center gap-2 flex-wrap">
-                        <div className="flex items-center justify-center text-xs font-semibold h-6 text-white rounded px-3 cursor-pointer bg-[#386B50]">
-                            {activeFolderView}
-                        </div>
-
-                        <button
-                            onClick={handleConnectGoogle}
-                            disabled={googleConnected}
-                            className="text-xs font-semibold px-3 h-6 rounded border border-[#254F3C] dark:border-[#A9BDAA] text-[#254F3C] dark:text-[#A9BDAA] hover:bg-[#254F3C] hover:text-white disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-[#254F3C] dark:disabled:hover:text-[#A9BDAA] disabled:cursor-default cursor-pointer transition-colors"
-                        >
-                            {googleConnected ? "Google Calendar connected" : "Connect Google Calendar"}
-                        </button>
+                    {/* Folder Header */}
+                    <div className="flex items-center justify-center text-xs font-semibold h-6 text-white rounded px-3 cursor-pointer bg-[#386B50]">
+                        {activeFolderView}
                     </div>
 
                     {/* 카테고리 필터 버튼 바 */}
